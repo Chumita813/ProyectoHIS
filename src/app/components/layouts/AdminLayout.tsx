@@ -1,0 +1,94 @@
+import { Outlet, useNavigate, useLocation } from "react-router";
+import { Settings, LayoutDashboard, Users, Shield, Sliders, BarChart3, LogOut, Bell, User } from "lucide-react";
+import { Button } from "../ui/button";
+
+const menuItems = [
+  { icon: LayoutDashboard, label: "Dashboard", path: "/admin" },
+  { icon: Users, label: "Usuarios", path: "/admin/users" },
+  { icon: Shield, label: "Roles y Permisos", path: "/admin/roles" },
+  { icon: Sliders, label: "Configuración", path: "/admin/settings" },
+  { icon: BarChart3, label: "Estadísticas", path: "/admin/statistics" },
+];
+
+export default function AdminLayout() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const isActive = (path: string) => {
+    if (path === "/admin") {
+      return location.pathname === path;
+    }
+    return location.pathname.startsWith(path);
+  };
+
+  return (
+    <div className="flex h-screen bg-gray-50">
+      <aside className="w-64 bg-white border-r border-gray-200 flex flex-col">
+        <div className="p-6 border-b border-gray-200">
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 bg-slate-600 rounded-lg flex items-center justify-center">
+              <Settings className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h2 className="text-lg text-gray-900">Portal Admin</h2>
+              <p className="text-xs text-gray-500">Hospital San Andrés</p>
+            </div>
+          </div>
+        </div>
+
+        <nav className="flex-1 p-4 space-y-1">
+          {menuItems.map((item) => {
+            const Icon = item.icon;
+            const active = isActive(item.path);
+            return (
+              <button
+                key={item.path}
+                onClick={() => navigate(item.path)}
+                className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
+                  active
+                    ? "bg-slate-50 text-slate-600"
+                    : "text-gray-700 hover:bg-gray-100"
+                }`}
+              >
+                <Icon className="w-5 h-5" />
+                <span className="text-sm">{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="p-4 border-t border-gray-200">
+          <div className="flex items-center space-x-3 mb-3">
+            <div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center">
+              <User className="w-5 h-5 text-slate-600" />
+            </div>
+            <div className="flex-1">
+              <p className="text-sm text-gray-900">Admin Root</p>
+              <p className="text-xs text-gray-500">Administrador</p>
+            </div>
+          </div>
+          <Button variant="outline" className="w-full" onClick={() => navigate("/")}>
+            <LogOut className="w-4 h-4 mr-2" />
+            Cerrar Sesión
+          </Button>
+        </div>
+      </aside>
+
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <header className="bg-white border-b border-gray-200 px-8 py-4">
+          <div className="flex items-center justify-between">
+            <h1 className="text-2xl text-gray-900">
+              {menuItems.find((item) => isActive(item.path))?.label || "Portal de Administración"}
+            </h1>
+            <button className="relative p-2 text-gray-400 hover:text-gray-600">
+              <Bell className="w-6 h-6" />
+            </button>
+          </div>
+        </header>
+        <main className="flex-1 overflow-auto p-8">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}
