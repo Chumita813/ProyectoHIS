@@ -1,0 +1,25 @@
+# Dependencias (Lo que hace lento a SonarQube)
+node_modules/
+Frontend/node_modules/
+Backend/vendor/
+
+# Archivos de producción/build (Código minificado que no se analiza)
+dist/
+Frontend/dist/
+build/
+
+# Variables de entorno y secretos (Seguridad)
+.env
+.env.local
+.env.*.local
+
+# Archivos de configuración de editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs de error
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
